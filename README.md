@@ -13,7 +13,7 @@ Used by [Audium](https://github.com/Fergtato/audium) and Cortex.
 | [GUIDE.md](GUIDE.md) | The brand guide: layout, phones, colour, wording, which component to use when, and why |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each version, and what each app has to do about it |
 | [src/](src) | The components, styles and themes |
-| [demo/](demo) | Every component on one page |
+| [demo/](demo) | Every component on one page. [See it live](https://fergtato.github.io/hexium/) |
 | [template/](template) | A working app to start from |
 
 ## Changing the look of every app
