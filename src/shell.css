@@ -1,0 +1,171 @@
+/*
+ * The app frame around the components: the sidebar toggle, the sign-in card,
+ * the phone's floating bar, app drawer and swipe back. Import after styles.css
+ * and before the app's own stylesheet. Phone parts show only at 639px or less.
+ */
+
+/* ---------- Shell ---------- */
+.cx-main { position: relative; }
+/* The sidebar toggle sits at the start of every page's topbar. Wide screens
+   hide the sidebar outright (remembered); narrow ones open it as an overlay. */
+.shell-sidebar-toggle {
+  display: inline-flex; position: absolute; z-index: 2;
+  top: calc((var(--header-h) - var(--control-h-sm)) / 2); left: var(--space-3);
+}
+.shell-sidebar-toggle ~ .cx-top { padding-left: calc(var(--space-3) + var(--control-h-sm) + var(--space-2)); }
+.shell-empty { display: grid; place-items: center; }
+
+/* ---------- Auth ---------- */
+.auth-screen {
+  min-height: 100%; display: grid; place-items: center; padding: var(--space-4);
+  background:
+    radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
+    radial-gradient(var(--line-100) 1px, transparent 1.2px) 0 0 / 16px 16px,
+    var(--bg-200);
+}
+.auth-card {
+  width: min(400px, 100%); border-radius: var(--radius-lg); border-color: var(--line-200);
+  animation: cx-scale-in var(--dur-3) var(--ease-out) both;
+}
+.auth-card .cx-panel__body { padding: var(--space-6) var(--space-5) var(--space-5); }
+.auth-brand { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5); }
+.auth-brand .cx-rail__mark { margin: 0; width: 32px; height: 32px; }
+.auth-brand__name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.auth-card .cx-page-head { margin-bottom: var(--space-5); }
+.auth-card .cx-page-head h1 { font-size: 22px; line-height: 28px; }
+.auth-form { display: flex; flex-direction: column; gap: var(--space-4); }
+.auth-form .cx-input { height: 38px; }
+.auth-submit { height: 38px; margin-top: var(--space-1); }
+.auth-form .cx-btn--ghost { margin-top: calc(var(--space-2) * -1); }
+.auth-error {
+  margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm);
+  background: var(--negative-soft); color: var(--negative); font: var(--text-body-sm);
+}
+.auth-note { margin: 0; color: var(--ink-300); font: var(--text-body-sm); text-align: center; }
+
+/* ---------- Floating bar (phones) ---------- */
+.ph-bar-wrap {
+  position: fixed; z-index: 60; left: 16px; right: 16px; bottom: var(--bar-gap);
+  display: flex; gap: 10px; pointer-events: none;
+  transition: transform var(--dur-3) var(--ease-out), opacity var(--dur-2) var(--ease-out);
+}
+/* Out of the way while typing or while a sheet is up. */
+html[data-kb] .ph-bar-wrap, html[data-sheet-open] .ph-bar-wrap { transform: translateY(calc(100% + var(--bar-gap))); opacity: 0; }
+.ph-bar-wrap > * { pointer-events: auto; }
+html[data-kb] .ph-bar-wrap > *, html[data-sheet-open] .ph-bar-wrap > * { pointer-events: none; }
+
+.ph-bar {
+  flex: 1; display: flex; align-items: stretch; gap: 4px;
+  height: var(--bar-h); padding: 5px;
+  border: 1px solid var(--line-200); border-radius: 16px;
+}
+.ph-bar__btn {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 0; border-radius: 11px; background: none; color: var(--ink-200); cursor: pointer;
+}
+.ph-bar__btn > span { font: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; }
+.ph-bar__btn[aria-current="page"] { color: var(--accent); }
+.ph-bar__btn:active { background: var(--fill-active); }
+
+.ph-cap {
+  flex: none; display: grid; place-items: center; width: var(--bar-h); height: var(--bar-h);
+  border: 0; border-radius: 16px; background: var(--accent); color: var(--on-accent, var(--bg-000));
+  box-shadow: var(--shadow-pop); cursor: pointer;
+}
+.ph-cap:active { transform: scale(.96); }
+.ph-cap { position: relative; }
+.ph-cap__count {
+  position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; display: grid; place-items: center;
+  border-radius: 10px; background: var(--bg-000); color: var(--ink-100); border: 1px solid var(--line-200);
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600; line-height: 1;
+}
+
+/* The current app's sidebar, opposite Capture. */
+.ph-side {
+  flex: none; display: grid; place-items: center; width: var(--bar-h); height: var(--bar-h);
+  border: 1px solid var(--line-200); border-radius: 16px; color: var(--ink-200); cursor: pointer;
+}
+.ph-side:active { transform: scale(.96); }
+.ph-side[aria-expanded="true"] { color: var(--ink-100); }
+
+/* Page content clears the bar. */
+@media (max-width: 639px) {
+  .cx-canvas { padding-bottom: var(--page-bottom); }
+  .cx-toast { bottom: calc(var(--bar-h) + var(--bar-gap) + 12px); }
+  html[data-kb] .cx-toast { bottom: calc(var(--kb) + 12px); }
+}
+
+/* ---------- App drawer ---------- */
+.ph-drawer .ph-drawer__body { padding: var(--space-3) var(--space-4) var(--space-2); }
+.ph-drawer__inner { display: flex; flex-direction: column; gap: var(--space-4); outline: none; }
+.ph-drawer__find { height: 48px; gap: var(--space-2); padding: 0 var(--space-3); color: var(--ink-300); }
+.ph-drawer__find input { flex: 1; min-width: 0; height: 100%; font-size: 17px; }
+.ph-drawer__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4) var(--space-2); }
+.ph-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0;
+  padding: 0; border: 0; background: none; color: var(--ink-200); cursor: pointer;
+}
+.ph-tile__icon {
+  display: grid; place-items: center; width: 60px; height: 60px;
+  border: 1px solid var(--line-200); border-radius: 14px; background: var(--fill-hover); color: var(--ink-100);
+}
+.ph-tile__icon { position: relative; }
+.ph-tile__badge {
+  position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; display: grid; place-items: center;
+  border-radius: 10px; background: var(--accent); color: var(--on-accent, var(--bg-000));
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600; line-height: 1;
+}
+.ph-tile:active .ph-tile__icon { transform: scale(.95); background: var(--fill-active); }
+.ph-tile[aria-current="page"] .ph-tile__icon { border-color: var(--accent); color: var(--accent); }
+.ph-tile__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 16px; }
+.ph-tile[aria-current="page"] .ph-tile__label { color: var(--ink-100); }
+.ph-drawer__none { grid-column: 1 / -1; margin: var(--space-4) 0; text-align: center; color: var(--ink-300); font: var(--text-body-sm); }
+.ph-drawer__settings {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+  height: 50px; border: 0; border-top: 1px solid var(--line-100); background: none;
+  color: var(--ink-200); font: var(--text-body); cursor: pointer;
+}
+.ph-drawer__settings[aria-current="page"] { color: var(--accent); }
+
+/* Swipe back: the page slides over a plain backdrop. */
+html[data-swiping] .cx-shell { background: var(--bg-000); }
+html[data-swiping] .cx-main { box-shadow: var(--shadow-modal); will-change: transform; }
+
+/* ---------- Settings pages ---------- */
+.cx-set { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; max-width: 860px; }
+.cx-set > .cx-label { display: flex; align-items: center; min-height: var(--control-h-sm); margin: 0; }
+.cx-set__box { display: flex; flex-direction: column; border: 1px solid var(--line-100); border-radius: var(--radius-lg); background: var(--bg-300); padding: 0 var(--space-4); }
+.cx-set__box > * + * { border-top: 1px solid var(--line-100); }
+.cx-set__line { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); min-height: 60px; padding: var(--space-3) 0; }
+.cx-set__line > span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cx-set__line strong { font-weight: 500; }
+.cx-set__line > span > span, .cx-set__note { color: var(--ink-300); font: var(--text-body-sm); max-width: 56ch; }
+.cx-set__line > div { flex: none; }
+.cx-set__note { margin: 0; padding: var(--space-3) 0; }
+.cx-accents { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.cx-accents__auto {
+  height: var(--control-h-sm); padding: 0 var(--space-3); border: 1px solid var(--line-200); border-radius: var(--control-radius, var(--radius-sm));
+  background: none; color: var(--ink-200); font: inherit; font-size: 12px; cursor: pointer;
+}
+.cx-accents__auto:hover { border-color: var(--line-300); color: var(--ink-100); }
+.cx-accents__auto[aria-pressed="true"] { background: var(--fill-active); border-color: var(--line-300); color: var(--ink-100); }
+.cx-accents__dot { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; color: black; cursor: pointer; }
+.cx-themes { padding: var(--space-4) 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-4); }
+.cx-themes__family { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.cx-themes__family .cx-label { color: var(--ink-300); }
+.cx-themes__family > div { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cx-swatch {
+  position: relative; display: flex; align-items: center; justify-content: space-between; width: 72px; height: 44px; padding: 0 10px;
+  border: 1px solid; border-radius: var(--radius-sm); font: 600 14px/1 var(--font-sans); cursor: pointer;
+}
+.cx-swatch i { width: 10px; height: 10px; border-radius: 50%; }
+.cx-swatch[aria-pressed="true"], .cx-accents__dot[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 639px) {
+  .cx-set__line { flex-wrap: wrap; }
+  .cx-set__line:has(.cx-toggle) { flex-wrap: nowrap; }
+  .cx-set__line:has(.cx-seg, .cx-accents) > div { width: 100%; }
+  .cx-set__line .cx-seg { display: flex; }
+  .cx-set__line .cx-seg button { flex: 1; }
+  .cx-accents__dot { width: 36px; height: 36px; }
+  .cx-accents__auto { height: 44px; font-size: 15px; }
+}
