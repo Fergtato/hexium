@@ -47,7 +47,7 @@ function Controls() {
         <Button variant="primary" icon="plus">Primary</Button><Button>Secondary</Button><Button variant="ghost">Ghost</Button><Button variant="outline">Outline</Button><Button variant="danger" icon="trash">Delete</Button><Button disabled>Disabled</Button><Button size="sm">Small</Button><Button bracket>Bracket</Button>
       </div></Section>
       <Section title="Choices"><div className="demo__row">
-        <Segmented options={["Day", "Week", "Month"]} defaultValue="Week" /><Toggle defaultChecked label="Toggle" /><Checkbox defaultChecked label="Checkbox" />
+        <Segmented options={["Day", "Week", "Month"]} defaultValue="Week" /><Segmented aria-label="Filter" fold="always" options={["All", "Complete", "Part way", "Nothing yet"]} /><Toggle defaultChecked label="Toggle" /><Checkbox defaultChecked label="Checkbox" />
       </div></Section>
       <Section title="Fields"><div className="demo__fields">
         <Input label="Name" placeholder="Playlist name" /><Input label="Search" icon="search" kbd="/" placeholder="Songs, albums" /><Input label="Address" invalid defaultValue="htp://" hint="Start with http:// or https://" /><DateField label="Date" value={date} onChange={(v) => setDate(v ?? "")} />

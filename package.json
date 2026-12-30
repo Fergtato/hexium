@@ -1,6 +1,6 @@
 {
   "name": "hexium",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "The shared design system for my apps: components, themes, phone behaviour and the guide they follow.",
   "license": "MIT",
   "private": true,

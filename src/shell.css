@@ -63,7 +63,9 @@ html[data-kb] .ph-bar-wrap > *, html[data-sheet-open] .ph-bar-wrap > * { pointer
   flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   border: 0; border-radius: 11px; background: none; color: var(--ink-200); cursor: pointer;
 }
-.ph-bar__btn > span { font: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; }
+.ph-bar__btn > span { font: 500 10.5px/13px var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; }
+.ph-bar__btn > .cx-icon, .ph-side > .cx-icon { width: 26px; height: 26px; }
+.ph-cap > .cx-icon { width: 28px; height: 28px; }
 .ph-bar__btn[aria-current="page"] { color: var(--accent); }
 .ph-bar__btn:active { background: var(--fill-active); }
 

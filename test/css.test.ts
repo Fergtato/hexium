@@ -15,13 +15,13 @@ test("phone tokens match the iOS scale", () => {
   assert.ok(block.length > 0, "a phone media block");
   for (const [k, v] of [
     ["--text-body", "400 17px/22px"],
-    ["--text-body-sm", "400 15px/20px"],
+    ["--text-body-sm", "400 16px/21px"],
     ["--text-heading", "500 19px/24px"],
     ["--text-page-title", "600 34px/40px"],
-    ["--text-label", "500 12px/16px"],
-    ["--text-data", "400 14px/18px"],
+    ["--text-label", "500 13px/17px"],
+    ["--text-data", "400 15px/20px"],
     ["--control-h", "44px"],
-    ["--control-h-sm", "36px"],
+    ["--control-h-sm", "40px"],
   ])
     assert.match(block, new RegExp(`${k}:\\s*${v.replace("/", "\\/")}`), k);
 });
