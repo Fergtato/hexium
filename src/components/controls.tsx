@@ -1,6 +1,8 @@
-import { useLayoutEffect, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
+import { isValidElement, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
 import { cx, useControlled } from "../cx";
+import { usePhone } from "../phone";
 import { Icon, type IconName } from "./Icon";
+import { Menu, MenuItem, usePopover } from "./overlay";
 
 export function Kbd({ className, children }: { className?: string; children?: ReactNode }) {
   return <kbd className={cx("cx-kbd", className)}>{children}</kbd>;
@@ -98,6 +100,12 @@ export interface SegmentedProps {
   defaultValue?: string;
   onChange?: (value: string) => void;
   size?: "sm" | "md";
+  /**
+   * Phones: turn into a dropdown. `auto` (default) does it when the row
+   * doesn't fit, `always` even when it does (long rows of filters or tabs),
+   * `never` keeps the buttons. Rows of icons always stay buttons.
+   */
+  fold?: "auto" | "always" | "never";
   "aria-label"?: string;
   className?: string;
 }
@@ -109,6 +117,11 @@ export function Segmented(props: SegmentedProps) {
     props.defaultValue ?? opts[0]?.value ?? "",
     props.onChange,
   );
+  const phone = usePhone();
+  const iconsOnly = opts.some((o) => isValidElement(o.label) && o.label.type === Icon);
+  const fold = phone && !iconsOnly && opts.length > 1 ? (props.fold ?? "auto") : "never";
+  const [tooWide, setTooWide] = useState(false);
+  const folded = fold === "always" || (fold === "auto" && tooWide);
   const box = useRef<HTMLDivElement>(null);
   const thumb = useRef<HTMLSpanElement>(null);
   const placed = useRef(false);
@@ -130,11 +143,16 @@ export function Segmented(props: SegmentedProps) {
       }
       placed.current = true;
     };
-    place();
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(place) : null;
+    const measure = () => {
+      place();
+      if (fold === "auto" && el.offsetWidth && (el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > document.documentElement.clientWidth)) setTooWide(true);
+    };
+    measure();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
     ro?.observe(el);
     return () => ro?.disconnect();
-  }, [value, opts.length]);
+  }, [value, opts.length, fold, folded]);
+  if (folded) return <SegmentedMenu {...props} options={opts} value={value} onChange={setValue} />;
   return (
     <div
       ref={box}
@@ -149,6 +167,26 @@ export function Segmented(props: SegmentedProps) {
         </button>
       ))}
     </div>
+  );
+}
+
+/** `Segmented` on a phone, folded into a button that opens its options as a sheet. */
+function SegmentedMenu({ options, value, onChange, className, "aria-label": label }: { options: SegmentedOption[]; value: string; onChange: (v: string) => void; className?: string; "aria-label"?: string }) {
+  const pop = usePopover();
+  return (
+    <>
+      <button ref={pop.ref} type="button" className={cx("cx-seg-select", className)} aria-label={label} aria-haspopup="menu" aria-expanded={pop.open} onClick={pop.toggle}>
+        <span>{options.find((o) => o.value === value)?.label ?? label}</span>
+        <Icon name="chevron-down" size={18} />
+      </button>
+      <Menu open={pop.open} onClose={pop.close} anchor={pop.ref} aria-label={label}>
+        {options.map((o) => (
+          <MenuItem key={o.value} checked={o.value === value} onClick={() => (pop.close(), onChange(o.value))}>
+            {o.label}
+          </MenuItem>
+        ))}
+      </Menu>
+    </>
   );
 }
 

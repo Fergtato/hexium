@@ -406,6 +406,15 @@ textarea.cx-input { display: block; height: auto; padding: 8px 10px; color: var(
 }
 .cx-seg--slide button[aria-pressed="true"] { background: transparent; border-color: transparent; }
 .cx-seg--sm button { height: 20px; padding: 0 var(--space-2); font-size: 10px; }
+/* Folded into a dropdown (phones only). */
+.cx-seg-select {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  max-width: 100%; min-height: 44px; padding: 0 var(--space-3);
+  background: var(--bg-300); border: 1px solid var(--input-line); border-radius: var(--control-radius);
+  color: var(--ink-100); font: var(--text-body-sm); font-weight: 500; cursor: pointer;
+}
+.cx-seg-select > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-seg-select > .cx-icon { flex: none; color: var(--ink-300); }
 
 /* ---------- Toggle ----------
    A pill on rounded shapes; square themes keep square corners (radius tokens × 100). */

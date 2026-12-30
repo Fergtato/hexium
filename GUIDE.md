@@ -67,9 +67,9 @@ Phone mode is any window 639px wide or less. `phone.css` changes sizes, and `use
 
 - **The sidebar becomes a floating bar** (`PhoneBar`) at the bottom with 3 to 5 of the main views, each an icon with a one-word label. An app with more places than that gets a "Library" or "More" page listing the rest.
 - **Tapping the current tab** goes to the start of that tab, then scrolls to the top.
-- **Pages below a tab's start** show a back chevron at the top left. Page actions that don't fit go into an `OverflowMenu`.
+- **Pages below a tab's start** show a back chevron at the top left (`cx-top__back`, a small ghost `Button`), lined up with the page's edge. Page actions that don't fit go into an `OverflowMenu`.
 - **Pop-ups become sheets** from the bottom. `Popover`, `Menu` and `Modal` do this themselves.
-- **Smallest sizes:** running text 15px, labels 12px, text fields 16px (iOS zooms the page below that), anything you tap 44px. Draw a control smaller if you like, but give it an invisible `::before` that reaches 44px, as `phone.css` does.
+- **Smallest sizes:** running text 16px, labels 13px, text fields 16px (iOS zooms the page below that), icons 18px (20px alone in a button), anything you tap 44px. The bar's own labels are smaller, 10.5px under 26px icons, as on iOS. Draw a control smaller if you like, but give it an invisible `::before` that reaches 44px, as `phone.css` does.
 - **Nothing scrolls sideways** except a row that is meant to, such as chips or cards. Give those rows `data-own-swipe`, so they don't trigger swipe back.
 - **There's no hover.** Anything revealed on hover goes in `@media (hover: hover)`, and is simply visible in `@media (hover: none)`.
 - **Swipe from the left edge goes back** in an app opened from the Home Screen (`attachSwipeBack`).
@@ -154,7 +154,7 @@ Look here before writing your own. If you need something new that another app co
 | Do something | `Button`: `primary` (one per screen), `secondary` (default), `ghost` (quiet, in rows and bars), `danger` (deletes), `outline` (rare, technical) |
 | Turn a setting on or off, at once | `Toggle` |
 | Tick off a task, or select several things | `Checkbox` |
-| Choose one of 2 to 5 short options | `Segmented` |
+| Choose one of 2 to 5 short options | `Segmented`. On phones it turns into a dropdown when it doesn't fit; `fold="always"` does it for any long row of tabs or filters |
 | Choose one of many | `.cx-select`, or a `Menu` |
 | Type text | `Input` |
 | Pick a date | `DateField` (with a label) or `DateInput`. Never `<input type="date">` |
@@ -232,7 +232,7 @@ For music, films, books and similar. Styles are in `media.css` (`mu-` classes).
 
 ## Icons and logos
 
-- Use `Icon`. It's a 24px grid with a 1.5px line, coloured by the text around it. 16px in rows and buttons, 20px in the rail, 22px in the phone's bar.
+- Use `Icon`. It's a 24px grid with a 1.5px line, coloured by the text around it. 16px in rows and buttons, 20px in the rail, 26px in the phone's bar.
 - Missing one? Draw it on the same grid and add it to `src/components/Icon.tsx` in Hexium, not to the app.
 - An icon with no text beside it needs an `aria-label` and a `title`.
 - **App logos belong to the app**, not Hexium. They're one colour (ink), drawn as isometric blocks, and readable at 22px. The app passes its own to `AppRail` or the sidebar's title.

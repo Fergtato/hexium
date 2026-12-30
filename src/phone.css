@@ -3,7 +3,7 @@
  * app.css so equal-specificity rules here win. Desktop (a mouse, a window wider
  * than 639px) is untouched: every rule is inside a phone or touch query.
  *
- * Floors in phone mode: running text 15px, labels 12px, fields 16px (smaller
+ * Floors in phone mode: running text 16px, labels 13px, fields 16px (smaller
  * fields make iOS zoom in on focus), tap targets 44pt. Module stylesheets keep
  * their own phone overrides next to their rules.
  */
@@ -45,13 +45,13 @@
   /* The iOS scale. :root:root outranks [data-density] on <html>. */
   :root:root {
     --text-body: 400 17px/22px var(--font-sans);
-    --text-body-sm: 400 15px/20px var(--font-sans);
+    --text-body-sm: 400 16px/21px var(--font-sans);
     --text-heading: 500 19px/24px var(--font-sans);
     --text-page-title: 600 34px/40px var(--font-sans);
-    --text-label: 500 12px/16px var(--font-mono);
-    --text-data: 400 14px/18px var(--font-mono);
+    --text-label: 500 13px/17px var(--font-mono);
+    --text-data: 400 15px/20px var(--font-mono);
     --control-h: 44px;
-    --control-h-sm: 36px;
+    --control-h-sm: 40px;
   }
   /* Follow the iPhone's text size (Settings → Display → Text Size): Safari
      sets this font to the reader's chosen body size, 17px by default. */
@@ -59,7 +59,7 @@
     html { font: -apple-system-body; font-family: var(--font-sans); }
     :root:root {
       --text-body: 400 1rem/1.3rem var(--font-sans);
-      --text-body-sm: 400 0.882rem/1.18rem var(--font-sans);
+      --text-body-sm: 400 0.941rem/1.24rem var(--font-sans);
       --text-heading: 500 1.118rem/1.41rem var(--font-sans);
       --text-page-title: 600 2rem/2.35rem var(--font-sans);
     }
@@ -75,28 +75,34 @@
   /* Type helpers and body. */
   body { font-size: 17px; }
   .body { font-size: 17px; line-height: 22px; }
-  .body-sm { font-size: 15px; line-height: 20px; }
-  .label, .cx-label, .cx-kbd, .cx-badge, .cx-btn--outline, .cx-panel__meta, .cx-stat__foot, .cx-meter__head, .cx-side__group, .cx-nav__count, .cx-menu__hint { font-size: 12px; }
-  .data, .cx-delta, .cx-stat__unit { font-size: 14px; }
+  .body-sm { font-size: 16px; line-height: 21px; }
+  .label, .cx-label, .cx-kbd, .cx-badge, .cx-btn--outline, .cx-panel__meta, .cx-stat__foot, .cx-meter__head, .cx-side__group, .cx-nav__count, .cx-menu__hint { font-size: 13px; }
+  .data, .cx-delta, .cx-stat__unit { font-size: 15px; }
 
   /* Controls. */
   .cx-btn { font-size: 16px; }
-  .cx-btn--sm { font-size: 15px; }
+  .cx-btn--sm { font-size: 16px; }
+  .cx-btn > .cx-icon { width: 20px; height: 20px; }
+  .cx-btn--sm > .cx-icon, .cx-input > .cx-icon { width: 18px; height: 18px; }
+  .cx-btn--sm.cx-btn--icon > .cx-icon { width: 20px; height: 20px; }
   .cx-btn--icon { min-width: 44px; }
-  .cx-seg button { font-size: 12px; min-height: 36px; }
-  .cx-seg--sm button { font-size: 12px; height: 32px; }
+  .cx-seg button { font-size: 13px; }
+  .cx-seg button > .cx-icon { width: 18px; height: 18px; }
   .cx-toggle, .cx-check { font-size: 16px; min-height: 44px; }
-  .cx-field__hint { font-size: 13px; line-height: 18px; }
+  .cx-field__hint { font-size: 15px; line-height: 20px; }
 
   /* Navigation and lists. */
   .cx-side__title { font-size: 17px; }
-  .cx-nav { font-size: 17px; min-height: 44px; }
-  .cx-side-project__name { font-size: 15px; }
+  .cx-nav { font-size: 17px; min-height: 46px; }
+  .cx-nav > .cx-icon { width: 20px; height: 20px; }
+  .cx-menu__item > .cx-icon { width: 20px; height: 20px; }
+  .cx-side-project__name { font-size: 16px; }
   .cx-crumbs { font-size: 17px; }
   .cx-menu__item { font-size: 17px; min-height: 50px; }
-  .cx-toast__text { font-size: 15px; }
+  .cx-toast__text { font-size: 16px; }
   .cx-cal__month, .cx-cal__day { font-size: 16px; }
-  .cx-cal__wd { font-size: 12px; }
+  .cx-cal__wd { font-size: 13px; }
+  .cx-chart__tick, .cx-chart__value { font-size: 13px; }
 }
 
 /* ---------- Sheets ----------
@@ -150,15 +156,15 @@
 /* ---------- Top bar and sidebar drawer ---------- */
 .cx-side-scrim { display: none; }
 @media (max-width: 639px) {
-  :root:root { --header-h: 44px; }
+  :root:root { --header-h: 52px; }
   /* Left: the sidebar button on an app's start page, a back chevron below it. */
   .shell-sidebar-toggle { width: 44px; height: 44px; left: var(--space-2); top: calc(var(--safe-top) + (var(--header-h) - 44px) / 2); }
-  .shell-sidebar-toggle > .cx-icon, .cx-top__back > .cx-icon { width: 22px; height: 22px; }
+  .shell-sidebar-toggle > .cx-icon, .cx-top__back > .cx-icon.cx-icon { width: 24px; height: 24px; }
   .shell-sidebar-toggle ~ .cx-top { padding-left: calc(var(--space-2) + 44px + var(--space-1)); }
   .cx-main:has(> .cx-top[data-back]) > .shell-sidebar-toggle { display: none; }
-  .shell-sidebar-toggle ~ .cx-top[data-back], .cx-top[data-back] { padding-left: var(--space-1); }
-  .cx-top__back.cx-btn { width: 44px; height: 44px; flex: none; margin-right: calc(var(--space-2) * -1); color: var(--accent); }
-  .cx-top { padding-right: var(--space-2); }
+  /* The arrow itself lines up with the page's left edge and sits close to the title; its 44px target reaches past both. */
+  .shell-sidebar-toggle ~ .cx-top[data-back], .cx-top[data-back] { padding-left: var(--space-4); }
+  .cx-top__back.cx-btn { width: 44px; height: 44px; flex: none; margin: 0 -16px 0 -18px; color: var(--accent); }
   .cx-crumbs li:last-child { font-weight: 600; }
 
   /* The sidebar is a drawer from the left over a scrim: full height, iOS-sized rows. */
@@ -182,7 +188,12 @@
     top: min(0px, calc((100% - 44px) / 2)); bottom: min(0px, calc((100% - 44px) / 2));
     left: min(0px, calc((100% - 44px) / 2)); right: min(0px, calc((100% - 44px) / 2));
   }
-  .cx-seg button { height: 36px; }
-  .cx-top__actions .cx-btn { min-width: 44px; height: 44px; }
+  .cx-seg button { height: 38px; }
+  /* Filled buttons keep clear of the bar's edges; bare icons line up with the page's right edge. */
+  :where(.cx-top__actions .cx-btn) { position: relative; }
+  .cx-top__actions .cx-btn { min-width: 40px; height: 38px; }
+  .cx-top__actions .cx-btn--ghost { min-width: 44px; height: 44px; }
+  .cx-top__actions .cx-btn > .cx-icon.cx-icon { width: 22px; height: 22px; }
+  .cx-top__actions > .cx-btn--ghost:has(> .cx-icon):last-child, .cx-top__actions > :last-child > .cx-btn--ghost:has(> .cx-icon):last-child { margin-right: -10px; }
   .cx-field__hint { font-size: 15px; line-height: 20px; }
 }
